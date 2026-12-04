@@ -8,6 +8,7 @@ from .arirls import ARIRLSFit, ar_irls
 from .block_average import BlockAverage, ConditionAverage, block_average
 from .change_point import change_point
 from .connectivity import Connectivity, connectivity, fisher_z
+from .connectivity_methods import Granger, PartialCorrelation, granger, granger_causality, partial_correlation
 from .contrast import contrast, default_contrasts, parse_contrast
 from .correlate import RMCorr, channel_behaviour, rmcorr
 from .dense_sampling import dense_sampling, pattern_reliability
@@ -27,10 +28,10 @@ from .state_trait import state_trait
 
 __all__ = [
     "ARIRLSFit", "BlockAverage", "ChannelFits", "ConditionAverage", "Connectivity", "Design", "EZDiffusion",
-    "Fingerprint", "GLMResult", "GTheory", "GrowthCurve", "MixedFit", "RMCorr", "ReliabilityResult", "RobustFit",
-    "SessionMeasure", "ar_irls", "arfit", "block_average", "change_point", "channel_behaviour", "connectivity",
-    "contrast", "default_contrasts", "dense_sampling", "design_matrix", "ez_parameters", "ezddm", "fdr_bh",
-    "fingerprint", "fisher_z", "fit_channels", "fit_mixed", "glm", "growth_curve", "gtheory", "hrf", "icc21",
-    "iv_metrics", "parse_contrast", "pattern_reliability", "reliability", "rmcorr", "robust_fit",
-    "state_trait", "whiten",
+    "Fingerprint", "GLMResult", "GTheory", "Granger", "GrowthCurve", "MixedFit", "PartialCorrelation", "RMCorr",
+    "ReliabilityResult", "RobustFit", "SessionMeasure", "ar_irls", "arfit", "block_average", "change_point",
+    "channel_behaviour", "connectivity", "contrast", "default_contrasts", "dense_sampling", "design_matrix",
+    "ez_parameters", "ezddm", "fdr_bh", "fingerprint", "fisher_z", "fit_channels", "fit_mixed", "glm", "granger",
+    "granger_causality", "growth_curve", "gtheory", "hrf", "icc21", "iv_metrics", "parse_contrast",
+    "partial_correlation", "pattern_reliability", "reliability", "rmcorr", "robust_fit", "state_trait", "whiten",
 ]

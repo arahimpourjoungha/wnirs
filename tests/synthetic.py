@@ -263,6 +263,61 @@ def connectivity_recording(seed: int = 0, fs: float = 5.0, duration: float = 240
     return _hb(time, fs, hbo, hbr, analysis_layout(9, n_short=1), Conditions(), task="Rest")
 
 
+def resting_state_recording(seed: int = 0, fs: float = 4.0, duration: float = 300.0, n_long: int = 12,
+                            n_short: int = 4, *, global_amp: float = 1.5, zero_lag: tuple = (),
+                            lagged: tuple = (), coupling: float = 0.6, motion: int = 0,
+                            short_noise: float = 0.05) -> Hb:
+    """Resting-state HbO with scalp physiology, AR noise and planted connections.
+
+    Long channel c is ``brain_c + w_c g + white``; short channel s is
+    ``u_s g + noise``. The brain part is the same AR(5) filter applied to
+    independent innovations, into which connections are planted before
+    filtering (as in Lanka et al. 2022): each pair in ``zero_lag`` shares a
+    white source at lag 0, and each ``(target, source, lag)`` in ``lagged``
+    receives the source's private innovation ``lag`` samples late, so
+    source -> target. The global signal g -- an AR(2) Mayer-like oscillation
+    near 0.1 Hz plus slow AR(1) drift -- reaches every channel with a
+    positive spatial weight, which is what makes every plain correlation
+    look significant. ``motion`` shared spikes (random amplitude and sign
+    per channel, both long and short) mimic head movements. The short
+    channels are the last ``n_short`` columns.
+    """
+    rng = np.random.default_rng(seed)
+    T = int(round(duration * fs))
+    time = np.arange(T) / fs
+    e = rng.standard_normal((T, n_long))
+    for a, b in zero_lag:
+        s = coupling * rng.standard_normal(T)
+        e[:, a] += s
+        e[:, b] += s
+    for target, source, lag in lagged:
+        s = coupling * rng.standard_normal(T + lag)
+        e[:, source] += s[lag:]
+        e[:, target] += s[:T]               # the source's value lag samples earlier
+    phi = np.cumsum(rng.uniform(size=5))[::-1]
+    phi = 0.9 * phi / phi.sum()
+    brain = signal.lfilter([1.0], np.r_[1.0, -phi], e, axis=0)
+    brain /= brain.std(axis=0)
+
+    r, f0 = 0.97, 0.1 / fs
+    mayer = signal.lfilter([1.0], [1.0, -2 * r * np.cos(2 * np.pi * f0), r * r], rng.standard_normal(T + 500))[500:]
+    drift = ar1_noise(rng, T, 1, 0.98)[:, 0]
+    g = mayer / mayer.std() + 0.7 * drift
+    g /= g.std()
+
+    w_long = rng.uniform(0.6, 1.4, n_long)
+    w_short = rng.uniform(0.6, 1.4, n_short)
+    hbo = np.empty((T, n_long + n_short))
+    hbo[:, :n_long] = brain + global_amp * w_long * g[:, None] + 0.1 * rng.standard_normal((T, n_long))
+    hbo[:, n_long:] = global_amp * w_short * g[:, None] + short_noise * rng.standard_normal((T, n_short))
+    for t0 in rng.choice(np.arange(int(5 * fs), T - int(5 * fs)), motion, replace=False):
+        width = int(fs)
+        bump = 15.0 * np.hanning(width)
+        hbo[t0:t0 + width] += bump[:, None] * rng.normal(0.0, 1.0, n_long + n_short)
+    return _hb(time, fs, hbo, -0.4 * hbo, analysis_layout(n_long + n_short, n_short=n_short), Conditions(),
+               task="Rest")
+
+
 def correlation_sessions(seed: int, n_subjects: int, n_sessions: int, n_channels: int, noise: float = 1.2,
                          dropout: float = 0.0, task: str = "sim") -> list:
     """Connectivity-like matrices: a stable individual pattern under larger session noise.
