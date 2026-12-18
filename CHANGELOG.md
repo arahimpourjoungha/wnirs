@@ -6,6 +6,15 @@ All notable changes to `wnirs` are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Fixed
+- `fit_mixed`: with several correlated random effects the optimiser could stop
+  where a Cholesky diagonal reached zero, short of the optimum (0.54
+  log-likelihood units below `lme4` in one multilevel-VAR equation). It now
+  restarts from that boundary and keeps a restart only if the likelihood
+  rises. Regression test in `tests/test_analysis_mixed.py`.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
@@ -40,6 +49,7 @@ All notable changes to `wnirs` are listed here. The format follows
   module with a causal TCN encoder, self-supervised pretraining and streaming
   int8 / ONNX deployment.
 
-[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/arahimpourjoungha/wnirs/compare/6145884...v0.2.0
 [0.1.0]: https://github.com/arahimpourjoungha/wnirs/commit/6145884

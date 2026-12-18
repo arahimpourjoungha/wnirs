@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/arahimpourjoungha/wnirs"
 license: MIT
 doi: 10.5281/zenodo.25369708
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-12-18
 keywords:
   - fNIRS

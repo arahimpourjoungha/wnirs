@@ -149,6 +149,22 @@ def fit_mixed(y: np.ndarray, X: np.ndarray, terms: Sequence[RandomTerm],
     polish = minimize(objective, res.x, method="Nelder-Mead", bounds=bounds,
                       options=dict(xatol=1e-10, fatol=1e-12, maxiter=400 * n_theta))
     theta = polish.x if polish.fun < res.fun - 1e-9 else res.x
+    best = min(res.fun, polish.fun)
+    # A Cholesky diagonal that reaches zero also zeroes the gradient of the
+    # off-diagonals below it, so with several correlated effects the search
+    # can stall on that boundary short of an interior optimum. Restart with
+    # those diagonals moved off zero; a restart is kept only if it raises
+    # the likelihood, so a variance that belongs at zero returns there.
+    stuck = on_diagonal & (theta < 1e-2)
+    if stuck.any() and n_theta > 1:
+        for start in (np.where(stuck, 0.5, theta), np.where(on_diagonal, 0.5, 0.0)):
+            r = minimize(objective, start, method="L-BFGS-B", bounds=bounds,
+                         options=dict(ftol=1e-13, gtol=1e-9, maxiter=2000))
+            r = min((r, minimize(objective, r.x, method="Nelder-Mead", bounds=bounds,
+                                 options=dict(xatol=1e-10, fatol=1e-12, maxiter=400 * n_theta))),
+                    key=lambda o: o.fun)
+            if r.fun < best - 1e-9:
+                theta, best = r.x, r.fun
     ll, beta, Rx, sigma2 = solve(theta)
     Rinv = solve_triangular(Rx, np.eye(p))
     cov_beta = sigma2 * Rinv @ Rinv.T
