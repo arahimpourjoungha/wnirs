@@ -126,9 +126,17 @@ Neither ablation moves the learned model beyond seed-to-seed variation. Removing
 ## Install
 
 ```bash
+pip install wnirs                   # core
+pip install "wnirs[ml]"             # plus PyTorch / JAX / ONNX
+```
+
+For development:
+
+```bash
+git clone https://github.com/arahimpourjoungha/wnirs.git && cd wnirs
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[ml,dev]"          # core + PyTorch / JAX / ONNX + pytest
-pytest                              # 267 tests, under a minute
+pip install -e ".[ml,dev]"
+pytest                              # 282 tests, under a minute
 ```
 
 Reference outputs for the tests are checked in under `tests/fixtures/`.
