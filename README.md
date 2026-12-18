@@ -42,14 +42,14 @@ It implements the methods of
   version to ~1e-13 and runs ~8× faster (60 channels × 200 sessions, laptop
   CPU; `scripts/bench_glm.py`).
 
-  ![jax](docs/figures/jax_glm_benchmark.png)
+  ![jax](https://raw.githubusercontent.com/arahimpourjoungha/wnirs/main/docs/figures/jax_glm_benchmark.png)
 - **Signal processing for a noisy wearable.** Dark-level correction from unused source–detector pairs, TDDR
   motion repair, spline / wavelet / Savitzky–Golay / PCA alternatives,
   baseline-shift repair, short-separation and global-signal regression, all
   as plain-array functions that can be reused outside the pipeline.
 - **A learning layer built for the device** (`wnirs.ml`), described below.
 
-![pipeline](docs/figures/pipeline_synthetic.png)
+![pipeline](https://raw.githubusercontent.com/arahimpourjoungha/wnirs/main/docs/figures/pipeline_synthetic.png)
 *A synthetic Flanker recording, written in the headband's own file format, run through the pipeline.
 (a) Raw light on a good, a clipped and an uncoupled channel, all of which QC separates.
 (b) TDDR on a trace with known ground truth: baseline shifts are fully repaired, while fast spikes are only partly
@@ -97,7 +97,7 @@ Neither ablation moves the learned model beyond seed-to-seed variation. Removing
 
 ### On-device inference (`scripts/edge_report.py`)
 
-![streaming](docs/figures/streaming_kernel.png)
+![streaming](https://raw.githubusercontent.com/arahimpourjoungha/wnirs/main/docs/figures/streaming_kernel.png)
 *(a) The streaming kernel, fed one sample at a time, reproduces the PyTorch model, and the int8 version stays close.
 (b) Memory on device: the weights are tiny, and the ring-buffer state dominates.*
 
