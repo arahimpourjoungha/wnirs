@@ -189,6 +189,8 @@ haemodynamic responses, motion, saturated and dark channels.
 
 If you use this toolbox, please cite the *npj Digital Medicine* paper above.
 
+To cite the software itself, use the Zenodo DOI
+[10.5281/zenodo.25369708](https://doi.org/10.5281/zenodo.25369708) (all versions).
 Citation metadata are in `CITATION.cff` (GitHub's "Cite this repository"
 button reads it).
 
