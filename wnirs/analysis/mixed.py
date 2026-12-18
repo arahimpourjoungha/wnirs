@@ -137,10 +137,18 @@ def fit_mixed(y: np.ndarray, X: np.ndarray, terms: Sequence[RandomTerm],
     # upper bound (a random-effect SD 1e4 times the residual SD) is never a
     # plausible optimum, but without it a line search can wander to ratios
     # where the fixed-effect cross-product loses precision entirely.
-    res = minimize(lambda th: -solve(th)[0], on_diagonal.astype(float), method="L-BFGS-B",
-                   bounds=[(0.0, _MAX_THETA) if d else (-_MAX_THETA, _MAX_THETA) for d in on_diagonal],
+    bounds = [(0.0, _MAX_THETA) if d else (-_MAX_THETA, _MAX_THETA) for d in on_diagonal]
+    objective = lambda th: -solve(th)[0]  # noqa: E731
+    res = minimize(objective, on_diagonal.astype(float), method="L-BFGS-B", bounds=bounds,
                    options=dict(ftol=1e-13, gtol=1e-9, maxiter=2000))
-    theta = res.x
+    # L-BFGS-B uses finite-difference gradients, and where the likelihood is
+    # flat its stopping point depends on the platform's floating-point path
+    # (it can stop short on one BLAS and not another). A derivative-free
+    # polish from that point is kept only when it genuinely raises the
+    # likelihood, so a fit that already sits on the optimum is unchanged.
+    polish = minimize(objective, res.x, method="Nelder-Mead", bounds=bounds,
+                      options=dict(xatol=1e-10, fatol=1e-12, maxiter=400 * n_theta))
+    theta = polish.x if polish.fun < res.fun - 1e-9 else res.x
     ll, beta, Rx, sigma2 = solve(theta)
     Rinv = solve_triangular(Rx, np.eye(p))
     cov_beta = sigma2 * Rinv @ Rinv.T
@@ -150,4 +158,4 @@ def fit_mixed(y: np.ndarray, X: np.ndarray, terms: Sequence[RandomTerm],
     return MixedFit(beta=beta, cov_beta=cov_beta, se=se, tstat=beta / se, pval=t_pvalue(beta / se, n - p),
                     dfe=n - p, sigma2=float(sigma2), psi=psi, loglik=float(ll),
                     bic=float(-2 * ll + (n_theta + p + 1) * np.log(n_eff)), method=method.lower(),
-                    converged=bool(res.success))
+                    converged=bool(res.success or polish.fun < res.fun - 1e-9))
