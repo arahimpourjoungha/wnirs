@@ -2,7 +2,7 @@
 import numpy as np
 
 import pytest
-import torch
+torch = pytest.importorskip("torch")
 
 from wnirs.ml.data import WindowSet, session_split, windows_from_arrays
 from wnirs.ml.features import connectivity_features, spectral_features, window_features
