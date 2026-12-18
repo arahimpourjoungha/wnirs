@@ -6,6 +6,8 @@ All notable changes to `wnirs` are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
 ### Added
 - `connectivity(method="partial")`: robust partial correlation that conditions
   each channel pair on the short-separation channels (or other long channels)
@@ -38,5 +40,6 @@ All notable changes to `wnirs` are listed here. The format follows
   module with a causal TCN encoder, self-supervised pretraining and streaming
   int8 / ONNX deployment.
 
-[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/6145884...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/arahimpourjoungha/wnirs/compare/6145884...v0.2.0
 [0.1.0]: https://github.com/arahimpourjoungha/wnirs/commit/6145884
