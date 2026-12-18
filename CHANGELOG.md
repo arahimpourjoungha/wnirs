@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to `wnirs` are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[semantic versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- `connectivity(method="partial")`: robust partial correlation that conditions
+  each channel pair on the short-separation channels (or other long channels)
+  after AR prewhitening with a shared filter, with bisquare down-weighting of
+  motion and p-values on effective degrees of freedom. Default connectivity
+  outputs are unchanged.
+- `granger()`: directed, optionally zero-lag-augmented, multivariate Granger
+  causality under the same conditioning.
+- Continuous integration on Python 3.10–3.12, with and without the optional
+  learning extras.
+
+### Fixed
+- Mixed-model fits are robust when random effects dominate: relative Cholesky
+  parameters are bounded during optimisation, and the fixed-effect
+  cross-product is rebuilt from clipped eigenvalues when cancellation leaves it
+  numerically indefinite (stepped-wedge fits with period dummies and random
+  slopes no longer raise `LinAlgError`).
+- Mixed-model optima now agree across platforms: a derivative-free polish
+  after L-BFGS-B is kept only when it raises the likelihood, so fits that
+  stopped short on one floating-point path reach the same optimum everywhere.
+- The learning tests skip cleanly when `torch` is not installed.
+
+## [0.1.0] - 2026-10-22
+
+### Added
+- First public release: device I/O, channel quality control, preprocessing
+  (dark level, optical density, TDDR motion repair, MBLL, filtering,
+  short-channel regression), AR-IRLS GLM in NumPy and JAX, connectivity,
+  reliability and fingerprinting for many-session studies, and a learning
+  module with a causal TCN encoder, self-supervised pretraining and streaming
+  int8 / ONNX deployment.
+
+[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/6145884...HEAD
+[0.1.0]: https://github.com/arahimpourjoungha/wnirs/commit/6145884

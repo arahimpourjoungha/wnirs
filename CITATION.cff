@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use wnirs, please cite the software and the npj Digital Medicine paper whose methods it implements."
+type: software
+title: "wnirs: dense-sampling wearable fNIRS in Python"
+abstract: "Python toolbox for wearable fNIRS: device I/O, channel quality control, preprocessing, AR-IRLS GLM, connectivity, reliability and fingerprinting for many-session single-person studies, and a learning module with streaming int8 deployment."
+authors:
+  - family-names: Rahimpour Jounghani
+    given-names: Ali
+    affiliation: "Stanford University"
+repository-code: "https://github.com/arahimpourjoungha/wnirs"
+license: MIT
+version: 0.1.0
+date-released: 2026-10-22
+keywords:
+  - fNIRS
+  - wearable neuroimaging
+  - dense sampling
+  - precision neuroimaging
+  - reliability
+preferred-citation:
+  type: article
+  title: "Wearable fNIRS platform for dense sampling and precision functional neuroimaging"
+  authors:
+    - family-names: Rahimpour Jounghani
+      given-names: Ali
+    - family-names: Kumar
+      given-names: Anupam
+    - family-names: Moreno Carbonell
+      given-names: Laura
+    - family-names: Lopez Aguilar
+      given-names: Ester Patrize
+    - family-names: Picardi
+      given-names: Tulla Bee
+    - family-names: Crawford
+      given-names: Seth
+    - family-names: Bowden
+      given-names: Audrey K.
+    - family-names: Hosseini
+      given-names: S. M. Hadi
+  journal: "npj Digital Medicine"
+  volume: 8
+  start: 271
+  year: 2025
+  doi: 10.1038/s41746-025-01690-3

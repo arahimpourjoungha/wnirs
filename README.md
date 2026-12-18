@@ -1,5 +1,7 @@
 # wnirs — dense-sampling wearable fNIRS, from raw light to an int8 model
 
+[![tests](https://github.com/arahimpourjoungha/wnirs/actions/workflows/tests.yml/badge.svg)](https://github.com/arahimpourjoungha/wnirs/actions/workflows/tests.yml)
+
 `wnirs` is a Python toolbox for **wearable functional near-infrared
 spectroscopy (fNIRS)**: reading a headband's raw optical recordings,
 channel-level quality control, signal processing, the statistics of
@@ -178,6 +180,14 @@ haemodynamic responses, motion, saturated and dark channels.
 ## Citation
 
 If you use this toolbox, please cite the *npj Digital Medicine* paper above.
+
+Citation metadata are in `CITATION.cff` (GitHub's "Cite this repository"
+button reads it).
+
+## Contributing
+
+Bug reports and contributions are welcome; see `CONTRIBUTING.md` and the
+`CODE_OF_CONDUCT.md`. Changes are listed in `CHANGELOG.md`.
 
 ## License
 
