@@ -397,9 +397,11 @@ def icc_curve(V: np.ndarray, subject: np.ndarray, task: np.ndarray, *, common_on
         if subs.size < 3:
             continue
         sel = rows_finite(V[:, in_task], common_only)
-        if sel.sum() < 3:
-            warnings.warn(f"{tk}: only {sel.sum()} element(s) common to every session -- ICC skipped.",
-                          stacklevel=2)
+        # The ICC is computed per element, so one element (a single session
+        # measure) is enough; unlike the curve, nothing is correlated across
+        # elements.
+        if sel.sum() < 1:
+            warnings.warn(f"{tk}: no element is common to every session -- ICC skipped.", stacklevel=2)
             continue
         Vt = V[sel]
         members = [np.flatnonzero(in_task & (subject == s)) for s in subs]
