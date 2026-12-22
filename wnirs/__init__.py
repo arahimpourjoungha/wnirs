@@ -6,5 +6,5 @@ representation learning on wearable fNIRS time series and on-device deployment.
 """
 from .types import Conditions, Hb, Raw
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
 __all__ = ["Raw", "Hb", "Conditions"]

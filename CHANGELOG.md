@@ -6,6 +6,15 @@ All notable changes to `wnirs` are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-21
+
+### Fixed
+- `reliability` / ICC curves: a source with a single element (one measure
+  rather than a channel map) was skipped, so the curve came back empty. The
+  ICC is computed per element, so one element is enough; the three-element
+  minimum applied only to map-level statistics. Regression test in
+  `tests/test_analysis_icc_single.py`.
+
 ## [0.2.1] - 2026-12-18
 
 ### Fixed
@@ -49,7 +58,8 @@ All notable changes to `wnirs` are listed here. The format follows
   module with a causal TCN encoder, self-supervised pretraining and streaming
   int8 / ONNX deployment.
 
-[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/arahimpourjoungha/wnirs/compare/6145884...v0.2.0
 [0.1.0]: https://github.com/arahimpourjoungha/wnirs/commit/6145884
