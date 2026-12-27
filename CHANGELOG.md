@@ -6,6 +6,18 @@ All notable changes to `wnirs` are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-26
+
+### Added
+- `wnirs.io.read_snirf`: reads SNIRF files (continuous-wave amplitude data,
+  both the numbered `measurementList<k>` and the vector `measurementLists`
+  layouts, time stored per sample or as start and step, positions converted
+  to millimetres). Short-separation channels come from a BIDS
+  `_channels.tsv` sidecar when there is one and from the source-detector
+  distance (below 15 mm) otherwise. Stimulus groups become conditions, with
+  optional renaming and block durations. Needs `h5py`
+  (`pip install "wnirs[snirf]"`). Tests in `tests/test_io_snirf.py`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Fixed
@@ -58,7 +70,8 @@ All notable changes to `wnirs` are listed here. The format follows
   module with a causal TCN encoder, self-supervised pretraining and streaming
   int8 / ONNX deployment.
 
-[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/arahimpourjoungha/wnirs/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/arahimpourjoungha/wnirs/compare/6145884...v0.2.0

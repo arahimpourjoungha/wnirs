@@ -128,6 +128,7 @@ Neither ablation moves the learned model beyond seed-to-seed variation. Removing
 ```bash
 pip install wnirs                   # core
 pip install "wnirs[ml]"             # plus PyTorch / JAX / ONNX
+pip install "wnirs[snirf]"          # plus h5py, to read SNIRF files
 ```
 
 For development:
@@ -136,7 +137,7 @@ For development:
 git clone https://github.com/arahimpourjoungha/wnirs.git && cd wnirs
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[ml,dev]"
-pytest                              # 282 tests, under a minute
+pytest                              # 291 tests, under a minute
 ```
 
 Reference outputs for the tests are checked in under `tests/fixtures/`.
@@ -156,6 +157,15 @@ qc = channel_qc(raw, hb)                          # per-channel metrics and pass
 fit = glm(hb)                                     # AR-IRLS betas, t, p per channel × condition
 ```
 
+Other instruments' recordings in SNIRF format are read with `read_snirf`; their short-separation
+channels come from a BIDS `_channels.tsv` sidecar or from the source-detector distance:
+
+```python
+from wnirs.io import read_snirf
+raw = read_snirf("sub-01_ses-02_task-rest_nirs.snirf", durations={"rest": 300})
+hb = preprocess(raw, dark="none", ssr="mean")    # SNIRF exports carry no dark-level pairs
+```
+
 Learning pipeline:
 
 ```bash
@@ -169,7 +179,7 @@ python scripts/edge_report.py runs/windows_default.npz \
 
 | package | contents |
 |---|---|
-| `wnirs.io` | Brain Games tablet reader, session discovery and de-duplication, layouts, tracksheet join, manifest, behaviour summaries |
+| `wnirs.io` | Brain Games tablet reader, SNIRF reader, session discovery and de-duplication, layouts, tracksheet join, manifest, behaviour summaries |
 | `wnirs.qc` | 16 channel metrics (SCI, PSP, SNR, CV, light-over-noise, saturation, motion rate, HbCorr, CNR …), gate system |
 | `wnirs.preproc` | optical density, dark level, MBLL with age-dependent DPF, TDDR / spline / wavelet / sgolay / PCA motion correction, baseline shift, filtering, SSR, global regression |
 | `wnirs.analysis` | HRF, design matrices, AR-IRLS (NumPy + JAX), contrasts, block averages, connectivity, rmcorr, reliability and fingerprinting, ICC, G-theory, mixed models, change points, state–trait, growth curves, EZ-diffusion, BH-FDR |
